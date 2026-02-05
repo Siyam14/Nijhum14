@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title> Nijhum ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Valentine's Day Nijhum ❤️</title>
 
 <style>
 * {
@@ -20,7 +21,6 @@ body {
   overflow-y: auto;
   display: flex;
   justify-content: center;
-  position: relative;
 }
 
 @keyframes bgMove {
@@ -29,47 +29,39 @@ body {
   100% { background-position: 0% 50%; }
 }
 
-/* 💑 Couple in background */
+/* 💑 Couple bg */
 .couple {
   position: fixed;
-  font-size: 120px;
-  opacity: 0.25;
+  font-size: 90px;
+  opacity: 0.18;
   pointer-events: none;
   animation: coupleFloat 10s ease-in-out infinite alternate;
 }
 
-.couple.left {
-  left: 5%;
-  bottom: 15%;
-}
-
-.couple.right {
-  right: 5%;
-  top: 20%;
-}
+.couple.left { left: 3%; bottom: 12%; }
+.couple.right { right: 3%; top: 18%; }
 
 @keyframes coupleFloat {
   from { transform: translateY(0); }
-  to { transform: translateY(-40px); }
+  to { transform: translateY(-35px); }
 }
 
 .card {
-  background: transparent;
-  padding: 30px 20px 60px;
+  padding: 25px 18px 40px;
   text-align: center;
   color: white;
   z-index: 2;
-  max-width: 520px;
+  max-width: 460px;
   width: 100%;
 }
 
+/* 🔥 Headline */
 h1 {
-  font-size: 2.8rem;
-  margin-bottom: 10px;
+  font-size: 2.2rem;
+  margin-bottom: 8px;
 }
 
 .glow-name {
-  color: #fff;
   text-shadow: 0 0 10px #ff2f68, 0 0 25px #ff7eb3;
   animation: pulse 2s infinite alternate;
 }
@@ -79,67 +71,41 @@ h1 {
   to { text-shadow: 0 0 22px #fff; }
 }
 
+.tap {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+/* 📸 Album responsive */
+.album {
+  width: 100%;
+  max-width: 300px;
+  height: 220px;
+  margin: 18px auto;
+  position: relative;
+}
+
+.photo {
+  width: 220px;
+  height: 220px;
+}
+
+/* text */
 p {
-  font-size: 1.2rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
 }
 
 .bangla-text {
   font-weight: 700;
-  min-height: 90px;
+  min-height: 75px;
 }
 
-.tap {
-  font-size: 0.9rem;
-  opacity: 0.9;
-  margin-bottom: 12px;
-}
-
-/* 📸 Carousel */
-.album {
-  position: relative;
-  width: 360px;
-  height: 260px;
-  margin: 20px auto;
-}
-
-.photo {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%) scale(0.7);
-  width: 260px;
-  height: 260px;
-  border-radius: 18px;
-  object-fit: cover;
-  opacity: 0;
-  transition: all 1s ease;
-  box-shadow: 0 0 18px rgba(255,255,255,0.5);
-}
-
-.photo.active {
-  transform: translateX(-50%) scale(1);
-  opacity: 1;
-  z-index: 3;
-}
-
-.photo.prev {
-  transform: translateX(-180%) scale(0.5);
-  opacity: 0.7;
-  z-index: 2;
-}
-
-.photo.next {
-  transform: translateX(80%) scale(0.5);
-  opacity: 0.7;
-  z-index: 2;
-}
-
-/* Floating hearts */
+/* ❤️ floating hearts */
 .heart {
   position: fixed;
   bottom: -20px;
-  font-size: 24px;
+  font-size: 22px;
   animation: floatUp linear forwards;
   pointer-events: none;
 }
@@ -151,28 +117,40 @@ p {
   }
 }
 
-/* Click hearts */
-@keyframes boom {
-  to {
-    transform: translateY(-120px) scale(0);
-    opacity: 0;
+/* 📱 SMALL phones */
+@media (max-width: 420px) {
+
+  h1 { font-size: 2rem; }
+
+  .album {
+    max-width: 260px;
+    height: 200px;
   }
+
+  .photo {
+    width: 200px;
+    height: 200px;
+  }
+
+  .couple {
+    font-size: 70px;
+  }
+
 }
 </style>
 </head>
 
 <body onclick="startMusic()">
 
-<!-- 💑 Romantic background couple -->
 <div class="couple left">👩‍❤️‍👨</div>
 <div class="couple right">👩‍❤️‍👨</div>
 
 <div class="card">
+
   <h1>Happy Valentine’s Day <span class="glow-name">Nijhum</span> ❤️</h1>
 
   <p class="tap">💖 Tap anywhere if music doesn’t start 🎵</p>
 
-  <!-- PHOTO CAROUSEL -->
   <div class="album">
     <img class="photo" src="nj1.jpeg">
     <img class="photo" src="nj2.jpeg">
@@ -180,27 +158,22 @@ p {
     <img class="photo" src="nj4.jpeg">
   </div>
 
-  <!-- Bangla typing -->
   <p class="bangla-text" id="typing"></p>
 
   <p>
-    <br><br>Today and always — you are my favorite feeling 💕<br><br>
-    <b>Be My Rose?</b><br> <br>
-
-    <span style="font-size:1.1rem; opacity:0.9;">— From —</span><br>
-  <span style="font-size:1.6rem; font-weight:700; color:#fff; text-shadow:0 0 10px #ffb3c7;">
-    Siyam ❤️
-  </span>
+    <br>Today and always — you are my favorite feeling 💕<br><br>
+    <b>Be My Rose?</b><br><br>
+    — From —<br>
+    <b style="font-size:1.5rem;">Siyam ❤️</b>
   </p>
+
 </div>
 
-<!-- 🎵 Music -->
 <audio id="bgMusic" autoplay loop muted>
   <source src="Nijhum.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-/* Music fade in */
 const music = document.getElementById("bgMusic");
 music.volume = 0;
 
@@ -209,85 +182,31 @@ window.addEventListener("load", () => {
   music.play().catch(()=>{});
   let v = 0;
   const fade = setInterval(()=>{
-    if (v < 1) {
-      v += 0.05;
-      music.volume = v;
-    } else clearInterval(fade);
+    if (v < 1) { v += 0.05; music.volume = v; }
+    else clearInterval(fade);
   }, 200);
 });
 
 function startMusic() {
-  if (music.paused) {
-    music.muted = false;
-    music.play();
-  }
+  if (music.paused) music.play();
 }
-
-/* Floating hearts */
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.classList.add("heart");
-  heart.innerHTML = "❤️";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (3 + Math.random() * 4) + "s";
-  heart.style.fontSize = (16 + Math.random() * 30) + "px";
-  document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 7000);
-}
-setInterval(createHeart, 450);
-
-/* Click heart explosion */
-document.addEventListener("click", e => {
-  for (let i = 0; i < 6; i++) {
-    const h = document.createElement("div");
-    h.innerHTML = "💖";
-    h.style.position = "fixed";
-    h.style.left = e.clientX + "px";
-    h.style.top = e.clientY + "px";
-    h.style.fontSize = "20px";
-    h.style.pointerEvents = "none";
-    h.style.animation = "boom 1s ease forwards";
-    document.body.appendChild(h);
-    setTimeout(() => h.remove(), 1000);
-  }
-});
 
 /* Bangla typing */
 const text = `ও....Nijhum,
 সব কথা বলা হয় না—
 কিছু অনুভূতি নীরবেই সুন্দর থাকে`;
+
 let i = 0;
-const typingEl = document.getElementById("typing");
+const el = document.getElementById("typing");
 
 function typeBangla() {
   if (i < text.length) {
-    typingEl.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+    el.innerHTML += text[i] === "\n" ? "<br>" : text[i];
     i++;
-    setTimeout(typeBangla, 60);
+    setTimeout(typeBangla, 55);
   }
 }
 typeBangla();
-
-/* Carousel */
-const photos = document.querySelectorAll(".photo");
-let current = 0;
-
-function updateCarousel() {
-  photos.forEach((img, i) => {
-    img.className = "photo";
-    if (i === current) img.classList.add("active");
-    else if (i === (current - 1 + photos.length) % photos.length)
-      img.classList.add("prev");
-    else if (i === (current + 1) % photos.length)
-      img.classList.add("next");
-  });
-}
-updateCarousel();
-
-setInterval(() => {
-  current = (current + 1) % photos.length;
-  updateCarousel();
-}, 3500);
 </script>
 
 </body>
