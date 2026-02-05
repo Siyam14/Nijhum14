@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title> Nijhum ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 💑 Couple in background */
+.couple {
+  position: fixed;
+  font-size: 120px;
+  opacity: 0.25;
+  pointer-events: none;
+  animation: coupleFloat 10s ease-in-out infinite alternate;
+}
+
+.couple.left {
+  left: 5%;
+  bottom: 15%;
+}
+
+.couple.right {
+  right: 5%;
+  top: 20%;
+}
+
+@keyframes coupleFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-40px); }
+}
+
+.card {
+  background: transparent;
+  padding: 30px 20px 60px;
+  text-align: center;
+  color: white;
+  z-index: 2;
+  max-width: 520px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.glow-name {
+  color: #fff;
+  text-shadow: 0 0 10px #ff2f68, 0 0 25px #ff7eb3;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  from { text-shadow: 0 0 8px #ff2f68; }
+  to { text-shadow: 0 0 22px #fff; }
+}
+
+p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.bangla-text {
+  font-weight: 700;
+  min-height: 90px;
+}
+
+.tap {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+
+/* 📸 Carousel */
+.album {
+  position: relative;
+  width: 360px;
+  height: 260px;
+  margin: 20px auto;
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(0.7);
+  width: 260px;
+  height: 260px;
+  border-radius: 18px;
+  object-fit: cover;
+  opacity: 0;
+  transition: all 1s ease;
+  box-shadow: 0 0 18px rgba(255,255,255,0.5);
+}
+
+.photo.active {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  z-index: 3;
+}
+
+.photo.prev {
+  transform: translateX(-180%) scale(0.5);
+  opacity: 0.7;
+  z-index: 2;
+}
+
+.photo.next {
+  transform: translateX(80%) scale(0.5);
+  opacity: 0.7;
+  z-index: 2;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUp linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* Click hearts */
+@keyframes boom {
+  to {
+    transform: translateY(-120px) scale(0);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<!-- 💑 Romantic background couple -->
+<div class="couple left">👩‍❤️‍👨</div>
+<div class="couple right">👩‍❤️‍👨</div>
+
+<div class="card">
+  <h1>Happy Valentine’s Day <span class="glow-name">Nijhum</span> ❤️</h1>
+
+  <p class="tap">💖 Tap anywhere if music doesn’t start 🎵</p>
+
+  <!-- PHOTO CAROUSEL -->
+  <div class="album">
+    <img class="photo" src="nj1.jpeg">
+    <img class="photo" src="nj2.jpeg">
+    <img class="photo" src="nj3.jpeg">
+    <img class="photo" src="nj4.jpeg">
+  </div>
+
+  <!-- Bangla typing -->
+  <p class="bangla-text" id="typing"></p>
+
+  <p>
+    <br><br>Today and always — you are my favorite feeling 💕<br><br>
+    <b>Be My Rose?</b><br> <br>
+
+    <span style="font-size:1.1rem; opacity:0.9;">— From —</span><br>
+  <span style="font-size:1.6rem; font-weight:700; color:#fff; text-shadow:0 0 10px #ffb3c7;">
+    Siyam ❤️
+  </span>
+  </p>
+</div>
+
+<!-- 🎵 Music -->
+<audio id="bgMusic" autoplay loop muted>
+  <source src="Nijhum.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Music fade in */
+const music = document.getElementById("bgMusic");
+music.volume = 0;
+
+window.addEventListener("load", () => {
+  music.muted = false;
+  music.play().catch(()=>{});
+  let v = 0;
+  const fade = setInterval(()=>{
+    if (v < 1) {
+      v += 0.05;
+      music.volume = v;
+    } else clearInterval(fade);
+  }, 200);
+});
+
+function startMusic() {
+  if (music.paused) {
+    music.muted = false;
+    music.play();
+  }
+}
+
+/* Floating hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+  heart.style.fontSize = (16 + Math.random() * 30) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 450);
+
+/* Click heart explosion */
+document.addEventListener("click", e => {
+  for (let i = 0; i < 6; i++) {
+    const h = document.createElement("div");
+    h.innerHTML = "💖";
+    h.style.position = "fixed";
+    h.style.left = e.clientX + "px";
+    h.style.top = e.clientY + "px";
+    h.style.fontSize = "20px";
+    h.style.pointerEvents = "none";
+    h.style.animation = "boom 1s ease forwards";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1000);
+  }
+});
+
+/* Bangla typing */
+const text = `ও....Nijhum,
+সব কথা বলা হয় না—
+কিছু অনুভূতি নীরবেই সুন্দর থাকে`;
+let i = 0;
+const typingEl = document.getElementById("typing");
+
+function typeBangla() {
+  if (i < text.length) {
+    typingEl.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+    i++;
+    setTimeout(typeBangla, 60);
+  }
+}
+typeBangla();
+
+/* Carousel */
+const photos = document.querySelectorAll(".photo");
+let current = 0;
+
+function updateCarousel() {
+  photos.forEach((img, i) => {
+    img.className = "photo";
+    if (i === current) img.classList.add("active");
+    else if (i === (current - 1 + photos.length) % photos.length)
+      img.classList.add("prev");
+    else if (i === (current + 1) % photos.length)
+      img.classList.add("next");
+  });
+}
+updateCarousel();
+
+setInterval(() => {
+  current = (current + 1) % photos.length;
+  updateCarousel();
+}, 3500);
+</script>
+
+</body>
+</html>
